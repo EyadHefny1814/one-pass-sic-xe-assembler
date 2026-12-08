@@ -1,0 +1,11 @@
+DEMO    START   1000
+FIRST   LDA     =C'EOF'
+        +STA    RESULT
+        &J      LOOP
+        ADDK    S,16
+        SUBK    A,300
+        COMP    =X'05'
+        LTORG
+LOOP    J       LOOP
+RESULT  RESW    1
+        END     FIRST

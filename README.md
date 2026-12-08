@@ -56,6 +56,12 @@ python gui.py                 # opens TESTFW.txt
 python gui.py other.txt
 ```
 
+On Windows you can also double-click `Run_GUI.bat` (no terminal needed), or drag a
+source file onto it to open that file.
+
+Two ready test programs are in `samples/`: `demo.txt` (literals, LTORG, a forward
+reference, formats 5 and 6, one error) and `errors.txt` (seven different errors).
+
 Click any line to see the symbol table, the literal table and the object records
 as they were right after it. Tabs show the R1 report, the errors, the object
 program and the source. It writes the same three output files, and the

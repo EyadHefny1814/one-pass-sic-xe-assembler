@@ -1,0 +1,12 @@
+ERR     START   1000
+        ADDK    S,16
+        SUBK    A,300
+        +CLEAR  X
+        &LDA    BUF,X
+        FOO     X
+        LDA     =X'1F2'
+DUP     WORD    1
+DUP     WORD    2
+        J       NOWHERE
+BUF     RESW    1
+        END     ERR
