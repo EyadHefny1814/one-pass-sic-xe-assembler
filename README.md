@@ -1,1 +1,66 @@
-# one-pass-sic-xe-assembler
+# One-Pass SIC/XE Assembler
+
+Systems Programming team project: a one-pass assembler for a modified SIC/XE machine.
+It rearranges the source (R1), then reads it once and writes the object program
+(H, T, E records) and a trace of every line.
+
+Handles formats 1 to 6, literals with pools at LTORG and END, forward references
+with dummy zeros and correction T records, and the half-byte relocation mask.
+
+## Team
+
+| Person | Owns |
+|---|---|
+| A, Youssef Wael Mehanna | Driver, Line Processor, Object Writer, shared structs |
+| B, Eyad Mohamed Hefny | Lexer, Parser, OPTAB, Rearranger (R1), Error Reporter, Encoder Checker |
+| C | Encoder, Literal Table and literal pools |
+| D | Symbol Table, Resolver, Trace Writer |
+
+## Requirements
+
+Python 3.14 (3.10 or newer works), standard library only. Nothing to install.
+
+## How to run
+
+```
+python main.py TESTFW.txt
+```
+
+It writes, next to the source file:
+
+| File | Content |
+|---|---|
+| `TESTFW_student_rearranged.txt` | the source after R1 |
+| `TESTFW_student_obj.txt` | the object program: H, T and E records |
+| `TESTFW_student_trace.txt` | R1 report, errors, and the state after every line |
+
+Errors are also printed on the console with their line number.
+
+## Tests
+
+```
+python -m unittest tests/test_part_b.py -v
+python tests/test_driver.py
+python tests/test_line_processor.py
+python tests/test_object_writer.py
+python tests/test_symtab_resolver.py
+python tests/test_trace_writer.py
+```
+
+The object file for TESTFW.txt matches the answer key exactly.
+
+## Files
+
+| File | Component |
+|---|---|
+| `main.py` | joins everything and writes the three output files |
+| `structs.py`, `interfaces.py` | shared data and contracts |
+| `lexer.py`, `parser.py`, `optab.py` | front end |
+| `rearranger.py`, `front_end.py` | R1 |
+| `driver.py`, `line_processor.py`, `object_writer.py` | assembler core |
+| `encoder_checker.py`, `encoder.py` | Encoder: checks, then builds the bytes |
+| `symtab.py`, `resolver.py` | symbols and correction records |
+| `littab.py` | literals and pools |
+| `error_reporter.py`, `trace_writer.py` | errors and the trace |
+
+More detail per component in `docs/`.

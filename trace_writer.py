@@ -139,6 +139,13 @@ class TraceWriter:
             raw_addr = item.get("address")
             addr = f"{raw_addr:04X}" if raw_addr is not None else "----"
             return f"{text:<12} addr={addr}"
+        if isinstance(item, (tuple, list)) and len(item) == 5:
+            # LiteralTable.snapshot() (C): (text, length, address, placed, waiting addresses)
+            text, length, raw_addr, placed, waiting = item
+            addr = f"{raw_addr:04X}" if raw_addr is not None else "----"
+            status = "PLACED" if placed else "PENDING"
+            wait_str = f" waiting=[{', '.join(f'{a:04X}' for a in waiting)}]" if waiting else ""
+            return f"{text:<12} len={length} addr={addr} [{status}]{wait_str}"
         if isinstance(item, (tuple, list)) and len(item) >= 2:
             text, raw_addr = item[0], item[1]
             addr = f"{raw_addr:04X}" if raw_addr is not None else "----"

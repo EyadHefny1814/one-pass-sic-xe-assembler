@@ -1,0 +1,282 @@
+=== REARRANGEMENT REPORT ===
+Line   2 | MSG      BYTE   C'OK'        -> MOVED
+Line   3 | RESULT   RESW   1            -> MOVED
+
+=== ERRORS ===
+None
+
+=== ASSEMBLY TRACE ===
+
+Line   1 | LOCCTR: 0000 | TESTFW   START   0             | Code: -
+  SYMTAB:
+    (empty)
+  LITTAB:
+    (empty)
+  RECORDS:
+    H TESTFW 000000 000000
+
+Line   2 | LOCCTR: 0000 | MSG      BYTE    C'OK'         | Code: 4F4B
+  SYMTAB:
+    MSG        addr=0000 [DEF]
+  LITTAB:
+    (empty)
+  RECORDS:
+    H TESTFW 000000 000000
+    T 000000 02 000 4F4B  (open)
+
+Line   3 | LOCCTR: 0002 | RESULT   RESW    1             | Code: -
+  SYMTAB:
+    MSG        addr=0000 [DEF]
+    RESULT     addr=0002 [DEF]
+  LITTAB:
+    (empty)
+  RECORDS:
+    H TESTFW 000000 000000
+    T 000000 02 000 4F4B
+
+Line   4 | LOCCTR: 0005 | PTR      WORD    RESULT        | Code: 000002
+  SYMTAB:
+    MSG        addr=0000 [DEF]
+    RESULT     addr=0002 [DEF]
+    PTR        addr=0005 [DEF]
+  LITTAB:
+    (empty)
+  RECORDS:
+    H TESTFW 000000 000000
+    T 000000 02 000 4F4B
+    T 000005 03 03F 000002
+
+Line   5 | LOCCTR: 0008 | FIRST    LDA     #5            | Code: 010005
+  SYMTAB:
+    MSG        addr=0000 [DEF]
+    RESULT     addr=0002 [DEF]
+    PTR        addr=0005 [DEF]
+    FIRST      addr=0008 [DEF]
+  LITTAB:
+    (empty)
+  RECORDS:
+    H TESTFW 000000 000000
+    T 000000 02 000 4F4B
+    T 000005 03 03F 000002
+    T 000008 03 000 010005  (open)
+
+Line   6 | LOCCTR: 000B |          +STA    RESULT        | Code: 0F100002
+  SYMTAB:
+    MSG        addr=0000 [DEF]
+    RESULT     addr=0002 [DEF]
+    PTR        addr=0005 [DEF]
+    FIRST      addr=0008 [DEF]
+  LITTAB:
+    (empty)
+  RECORDS:
+    H TESTFW 000000 000000
+    T 000000 02 000 4F4B
+    T 000005 03 03F 000002
+    T 000008 07 01F 010005 0F100002
+
+Line   7 | LOCCTR: 000F |          &LDA    RESULT        | Code: 000002
+  SYMTAB:
+    MSG        addr=0000 [DEF]
+    RESULT     addr=0002 [DEF]
+    PTR        addr=0005 [DEF]
+    FIRST      addr=0008 [DEF]
+  LITTAB:
+    (empty)
+  RECORDS:
+    H TESTFW 000000 000000
+    T 000000 02 000 4F4B
+    T 000005 03 03F 000002
+    T 000008 07 01F 010005 0F100002
+    T 00000F 03 00F 000002
+
+Line   8 | LOCCTR: 0012 |          &STA    DONE          | Code: 0C0000
+  SYMTAB:
+    MSG        addr=0000 [DEF]
+    RESULT     addr=0002 [DEF]
+    PTR        addr=0005 [DEF]
+    FIRST      addr=0008 [DEF]
+    DONE       addr=---- [UNDEF] waiting=[0012]
+  LITTAB:
+    (empty)
+  RECORDS:
+    H TESTFW 000000 000000
+    T 000000 02 000 4F4B
+    T 000005 03 03F 000002
+    T 000008 07 01F 010005 0F100002
+    T 00000F 03 00F 000002
+    T 000012 03 000 0C0000  (open)
+
+Line   9 | LOCCTR: 0015 |          ADD     =X'01'        | Code: 1B2000
+  SYMTAB:
+    MSG        addr=0000 [DEF]
+    RESULT     addr=0002 [DEF]
+    PTR        addr=0005 [DEF]
+    FIRST      addr=0008 [DEF]
+    DONE       addr=---- [UNDEF] waiting=[0012]
+  LITTAB:
+    =X'01'       len=1 addr=---- [PENDING] waiting=[0015]
+  RECORDS:
+    H TESTFW 000000 000000
+    T 000000 02 000 4F4B
+    T 000005 03 03F 000002
+    T 000008 07 01F 010005 0F100002
+    T 00000F 03 00F 000002
+    T 000012 06 000 0C0000 1B2000  (open)
+
+Line  10 | LOCCTR: 0018 |          JEQ     DONE          | Code: 332000
+  SYMTAB:
+    MSG        addr=0000 [DEF]
+    RESULT     addr=0002 [DEF]
+    PTR        addr=0005 [DEF]
+    FIRST      addr=0008 [DEF]
+    DONE       addr=---- [UNDEF] waiting=[0012, 0018]
+  LITTAB:
+    =X'01'       len=1 addr=---- [PENDING] waiting=[0015]
+  RECORDS:
+    H TESTFW 000000 000000
+    T 000000 02 000 4F4B
+    T 000005 03 03F 000002
+    T 000008 07 01F 010005 0F100002
+    T 00000F 03 00F 000002
+    T 000012 09 000 0C0000 1B2000 332000  (open)
+
+Line  11 | LOCCTR: 001B | PTR2     WORD    DONE          | Code: 000000
+  SYMTAB:
+    MSG        addr=0000 [DEF]
+    RESULT     addr=0002 [DEF]
+    PTR        addr=0005 [DEF]
+    FIRST      addr=0008 [DEF]
+    DONE       addr=---- [UNDEF] waiting=[0012, 0018, 001B]
+    PTR2       addr=001B [DEF]
+  LITTAB:
+    =X'01'       len=1 addr=---- [PENDING] waiting=[0015]
+  RECORDS:
+    H TESTFW 000000 000000
+    T 000000 02 000 4F4B
+    T 000005 03 03F 000002
+    T 000008 07 01F 010005 0F100002
+    T 00000F 03 00F 000002
+    T 000012 0C 000 0C0000 1B2000 332000 000000  (open)
+
+Line  12 | LOCCTR: 001E |          FLOAT                 | Code: C0
+  SYMTAB:
+    MSG        addr=0000 [DEF]
+    RESULT     addr=0002 [DEF]
+    PTR        addr=0005 [DEF]
+    FIRST      addr=0008 [DEF]
+    DONE       addr=---- [UNDEF] waiting=[0012, 0018, 001B]
+    PTR2       addr=001B [DEF]
+  LITTAB:
+    =X'01'       len=1 addr=---- [PENDING] waiting=[0015]
+  RECORDS:
+    H TESTFW 000000 000000
+    T 000000 02 000 4F4B
+    T 000005 03 03F 000002
+    T 000008 07 01F 010005 0F100002
+    T 00000F 03 00F 000002
+    T 000012 0D 000 0C0000 1B2000 332000 000000 C0  (open)
+
+Line  13 | LOCCTR: 001F |          CLEAR   X             | Code: B410
+  SYMTAB:
+    MSG        addr=0000 [DEF]
+    RESULT     addr=0002 [DEF]
+    PTR        addr=0005 [DEF]
+    FIRST      addr=0008 [DEF]
+    DONE       addr=---- [UNDEF] waiting=[0012, 0018, 001B]
+    PTR2       addr=001B [DEF]
+  LITTAB:
+    =X'01'       len=1 addr=---- [PENDING] waiting=[0015]
+  RECORDS:
+    H TESTFW 000000 000000
+    T 000000 02 000 4F4B
+    T 000005 03 03F 000002
+    T 000008 07 01F 010005 0F100002
+    T 00000F 03 00F 000002
+    T 000012 0F 000 0C0000 1B2000 332000 000000 C0 B410  (open)
+
+Line  14 | LOCCTR: 0021 |          ADDK    X,5           | Code: F81005
+  SYMTAB:
+    MSG        addr=0000 [DEF]
+    RESULT     addr=0002 [DEF]
+    PTR        addr=0005 [DEF]
+    FIRST      addr=0008 [DEF]
+    DONE       addr=---- [UNDEF] waiting=[0012, 0018, 001B]
+    PTR2       addr=001B [DEF]
+  LITTAB:
+    =X'01'       len=1 addr=---- [PENDING] waiting=[0015]
+  RECORDS:
+    H TESTFW 000000 000000
+    T 000000 02 000 4F4B
+    T 000005 03 03F 000002
+    T 000008 07 01F 010005 0F100002
+    T 00000F 03 00F 000002
+    T 000012 12 000 0C0000 1B2000 332000 000000 C0 B410 F81005  (open)
+
+Line  15 | LOCCTR: 0024 | DONE     RSUB                  | Code: 4F0000
+  SYMTAB:
+    MSG        addr=0000 [DEF]
+    RESULT     addr=0002 [DEF]
+    PTR        addr=0005 [DEF]
+    FIRST      addr=0008 [DEF]
+    DONE       addr=0024 [DEF]
+    PTR2       addr=001B [DEF]
+  LITTAB:
+    =X'01'       len=1 addr=---- [PENDING] waiting=[0015]
+  RECORDS:
+    H TESTFW 000000 000000
+    T 000000 02 000 4F4B
+    T 000005 03 03F 000002
+    T 000008 07 01F 010005 0F100002
+    T 00000F 03 00F 000002
+    T 000012 12 000 0C0000 1B2000 332000 000000 C0 B410 F81005
+    T 000012 03 00F 0C0024
+    T 000018 03 000 332009
+    T 00001B 03 03F 000024
+    T 000024 03 000 4F0000  (open)
+
+Line  16 | LOCCTR: 0027 |          LTORG                 | Code: -
+  SYMTAB:
+    MSG        addr=0000 [DEF]
+    RESULT     addr=0002 [DEF]
+    PTR        addr=0005 [DEF]
+    FIRST      addr=0008 [DEF]
+    DONE       addr=0024 [DEF]
+    PTR2       addr=001B [DEF]
+  LITTAB:
+    =X'01'       len=1 addr=0027 [PLACED]
+  RECORDS:
+    H TESTFW 000000 000000
+    T 000000 02 000 4F4B
+    T 000005 03 03F 000002
+    T 000008 07 01F 010005 0F100002
+    T 00000F 03 00F 000002
+    T 000012 12 000 0C0000 1B2000 332000 000000 C0 B410 F81005
+    T 000012 03 00F 0C0024
+    T 000018 03 000 332009
+    T 00001B 03 03F 000024
+    T 000024 04 000 4F0000 01
+    T 000015 03 000 1B200F
+
+Line  17 | LOCCTR: 0028 |          END     FIRST         | Code: -
+  SYMTAB:
+    MSG        addr=0000 [DEF]
+    RESULT     addr=0002 [DEF]
+    PTR        addr=0005 [DEF]
+    FIRST      addr=0008 [DEF]
+    DONE       addr=0024 [DEF]
+    PTR2       addr=001B [DEF]
+  LITTAB:
+    =X'01'       len=1 addr=0027 [PLACED]
+  RECORDS:
+    H TESTFW 000000 000028
+    T 000000 02 000 4F4B
+    T 000005 03 03F 000002
+    T 000008 07 01F 010005 0F100002
+    T 00000F 03 00F 000002
+    T 000012 12 000 0C0000 1B2000 332000 000000 C0 B410 F81005
+    T 000012 03 00F 0C0024
+    T 000018 03 000 332009
+    T 00001B 03 03F 000024
+    T 000024 04 000 4F0000 01
+    T 000015 03 000 1B200F
+    E 000008
