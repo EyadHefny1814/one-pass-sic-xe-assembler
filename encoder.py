@@ -116,6 +116,8 @@ class Encoder:
         addr = 0
         if line.operand is not None and self._has_name(line) and target is not None:
             addr, mask = target, 0x00F
+        elif line.operand is not None and not self._has_name(line):
+            addr = self._number(line)          # &LDA 4096: a constant address, mask 0
         return EncodeResult(f"{line.opcode & 0xFC:02X}{addr & 0xFFFF:04X}", mask)
 
     # ------------------------------------------------------------------ data

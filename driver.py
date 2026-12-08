@@ -30,6 +30,7 @@ class Driver:
             if line.mnemonic == "START":
                 start = locctr = before = self._start_address(line)
                 self._writer.start(line.label or "", start)
+                self._program = line.label
                 started = True
             else:
                 if not started:
@@ -83,6 +84,8 @@ class Driver:
         entry = start if first_instruction is None else first_instruction
         if line.operand:
             address = self._symtab.lookup(line.operand)
+            if address is None and line.operand == getattr(self, "_program", None):
+                address = start               # O6: "END COPY" names the program: its start
             if address is None:
                 self._errors.report(line.line_no,
                                     f"undefined entry point {line.operand}")

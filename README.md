@@ -39,7 +39,7 @@ Errors are also printed on the console with their line number.
 ## Tests
 
 ```
-python -m unittest tests/test_part_b.py -v
+python -m unittest tests/test_part_b.py tests/test_integration.py -v
 python tests/test_driver.py
 python tests/test_line_processor.py
 python tests/test_object_writer.py
