@@ -2,6 +2,7 @@
 #
 #     python main.py TESTFW.txt
 #     python main.py TESTFW.txt my_object.txt     (also export the object program to my_object.txt)
+#     python main.py TESTFW.txt --log             (print everything the assembler did, line by line)
 #
 # Writes the three files of spec section 6, next to the source:
 #     TESTFW_student_rearranged.txt   (R1)
@@ -71,8 +72,15 @@ def assemble(source: str) -> list[tuple[int, str]]:
 
 
 def main() -> None:
+    args = [a for a in sys.argv[1:] if a != "--log"]
+    show_log = "--log" in sys.argv[1:]
+    sys.argv[1:] = args
     source = sys.argv[1] if len(sys.argv) > 1 else "TESTFW.txt"
-    result = run(source)
+    result = run(source, echo_errors=not show_log)
+    if show_log:
+        from monitor_log import print_log
+        print_log(result)
+        print()
     found = result.errors
     for kind in ("rearranged", "obj", "trace"):
         print(f"wrote {student_name(source, kind)}")

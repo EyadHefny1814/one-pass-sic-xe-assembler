@@ -14,6 +14,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
 from main import run
+from monitor_log import build_log
 from structs import MoveStatus
 
 MONO = ("Consolas", 10) if sys.platform.startswith("win") else ("Menlo", 11) if sys.platform == "darwin" else ("DejaVu Sans Mono", 10)
@@ -51,7 +52,7 @@ class AssemblerGUI(tk.Tk):
     def __init__(self, source=None):
         super().__init__()
         self.title("One-Pass SIC/XE Assembler")
-        self.geometry("1280x760")
+        self.geometry("1280x860")
         self.minsize(980, 560)
         style = ttk.Style(self)
         if "clam" in style.theme_names():
@@ -83,8 +84,11 @@ class AssemblerGUI(tk.Tk):
         ttk.Button(bar, text="Export trace…", command=self.export_trace).pack(side="left", padx=(6, 0))
 
     def _build_tabs(self):
-        self.tabs = ttk.Notebook(self)
-        self.tabs.pack(fill="both", expand=True, padx=10, pady=(0, 4))
+        split = ttk.PanedWindow(self, orient="vertical")
+        split.pack(fill="both", expand=True, padx=10, pady=(0, 4))
+        self.tabs = ttk.Notebook(split)
+        split.add(self.tabs, weight=3)
+        split.add(self._build_log(split), weight=1)
         self._build_trace_tab()
         self._build_r1_tab()
         self._build_errors_tab()
@@ -106,6 +110,75 @@ class AssemblerGUI(tk.Tk):
         tree.tag_configure("blocked", background=BLOCKED_BG)
         return frame, tree
 
+    def _build_log(self, parent):
+        frame = ttk.Frame(parent, padding=(0, 6, 0, 0))
+        head = ttk.Frame(frame)
+        head.pack(fill="x")
+        ttk.Label(head, text="Monitor log", style="Header.TLabel").pack(side="left")
+        ttk.Label(head, text="   everything the assembler did, line by line; click a line to jump to it",
+                  foreground="gray40").pack(side="left")
+        ttk.Button(head, text="Stop", command=self.stop_replay).pack(side="right")
+        ttk.Button(head, text="Replay step by step", command=self.replay).pack(side="right", padx=(0, 6))
+        body = ttk.Frame(frame)
+        body.pack(fill="both", expand=True, pady=(4, 0))
+        self.log = tk.Text(body, height=9, font=MONO, wrap="none", relief="solid", borderwidth=1)
+        scroll = ttk.Scrollbar(body, orient="vertical", command=self.log.yview)
+        self.log.configure(yscrollcommand=scroll.set, state="disabled", cursor="arrow")
+        self.log.pack(side="left", fill="both", expand=True)
+        scroll.pack(side="right", fill="y")
+        for tag, options in {"head": {"font": MONO[:1] + (MONO[1], "bold")},
+                             "info": {"foreground": "gray35"}, "code": {"foreground": "#1a7f37"},
+                             "rec": {"foreground": "#0b5cad"}, "fwd": {"foreground": "#9a6700"},
+                             "fix": {"foreground": "#8250df"}, "done": {"foreground": "#1a7f37"},
+                             "error": {"foreground": "#b42318", "font": MONO[:1] + (MONO[1], "bold")},
+                             "current": {"background": "#fff8c5"}}.items():
+            self.log.tag_configure(tag, **options)
+        self.log.bind("<Button-1>", self._log_click)
+        self.log_entries, self.log_rows, self.replaying = [], [], False
+        return frame
+
+    def _write_log(self, entries, replace=True):
+        self.log.configure(state="normal")
+        if replace:
+            self.log.delete("1.0", "end")
+            self.log_rows = []
+        for text, tag, index in entries:
+            self.log.insert("end", text + "\n", (tag,))
+            self.log_rows.append(index)
+        self.log.configure(state="disabled")
+        self.log.see("end")
+
+    def _log_click(self, event):
+        row = int(self.log.index(f"@{event.x},{event.y}").split(".")[0]) - 1
+        if 0 <= row < len(self.log_rows) and self.log_rows[row] is not None:
+            iid = str(self.log_rows[row])
+            self.tabs.select(0)
+            self.lines_tree.selection_set(iid)
+            self.lines_tree.see(iid)
+        return "break"
+
+    def replay(self):
+        if not self.log_entries:
+            return
+        self.replaying = True
+        self._write_log([])
+        self._replay_step(0)
+
+    def stop_replay(self):
+        self.replaying = False
+
+    def _replay_step(self, k):
+        if not self.replaying or k >= len(self.log_entries):
+            self.replaying = False
+            return
+        text, tag, index = self.log_entries[k]
+        self._write_log([(text, tag, index)], replace=False)
+        if index is not None and tag == "head":
+            self.tabs.select(0)
+            self.lines_tree.selection_set(str(index))
+            self.lines_tree.see(str(index))
+        self.after(350 if tag == "head" else 120, self._replay_step, k + 1)
+
     def _build_trace_tab(self):
         tab = ttk.Frame(self.tabs, padding=6)
         self.tabs.add(tab, text="Assembly trace")
@@ -124,20 +197,20 @@ class AssemblerGUI(tk.Tk):
         ttk.Label(right, textvariable=self.state_title, style="Header.TLabel").pack(anchor="w", pady=(0, 4))
 
         ttk.Label(right, text="Symbol table").pack(anchor="w")
-        frame, self.sym_tree = self._tree(right, ("Name", "Address", "Defined", "Waiting"), (110, 70, 70, 160), 6)
+        frame, self.sym_tree = self._tree(right, ("Name", "Address", "Defined", "Waiting"), (110, 70, 70, 160), 5)
         frame.pack(fill="both", expand=True, pady=(0, 6))
 
         ttk.Label(right, text="Literal table").pack(anchor="w")
         frame, self.lit_tree = self._tree(right, ("Literal", "Length", "Address", "Placed", "Waiting"),
-                                          (110, 60, 70, 60, 120), 4)
+                                          (110, 60, 70, 60, 120), 3)
         frame.pack(fill="both", expand=True, pady=(0, 6))
 
         ttk.Label(right, text="Object records so far (open record marked)").pack(anchor="w")
-        self.records_text = tk.Text(right, height=8, font=MONO, wrap="none", relief="solid", borderwidth=1)
+        self.records_text = tk.Text(right, height=6, font=MONO, wrap="none", relief="solid", borderwidth=1)
         self.records_text.pack(fill="both", expand=True, pady=(0, 6))
 
         ttk.Label(right, text="Errors on this line").pack(anchor="w")
-        self.line_errors = tk.Text(right, height=3, font=MONO, wrap="word", relief="solid", borderwidth=1,
+        self.line_errors = tk.Text(right, height=2, font=MONO, wrap="word", relief="solid", borderwidth=1,
                                    foreground="#b42318")
         self.line_errors.pack(fill="x")
         panes.add(right, weight=4)
@@ -272,6 +345,9 @@ class AssemblerGUI(tk.Tk):
         if r.states:
             self.lines_tree.selection_set("0")
             self.lines_tree.focus("0")
+        self.replaying = False
+        self.log_entries = build_log(r)
+        self._write_log(self.log_entries)
 
     def show_state(self, _event=None):
         selected = self.lines_tree.selection()

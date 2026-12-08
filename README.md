@@ -36,6 +36,13 @@ It writes, next to the source file:
 
 Errors are also printed on the console with their line number.
 
+To see everything the assembler does, line by line (labels, forward references,
+corrections, literal pools, records written), with the errors at the end:
+
+```
+python main.py TESTFW.txt --log
+```
+
 To export the object program (H, T, E records) to a text file of your own:
 
 ```
@@ -53,6 +60,9 @@ Click any line to see the symbol table, the literal table and the object records
 as they were right after it. Tabs show the R1 report, the errors, the object
 program and the source. It writes the same three output files, and the
 "Export object file…" and "Export trace…" buttons save them anywhere you choose.
+The "Monitor log" panel at the bottom shows everything the assembler did, line
+by line, with the errors at the end; "Replay step by step" plays it again and
+moves through the lines as it goes.
 
 ## Tests
 
@@ -81,5 +91,6 @@ The object file for TESTFW.txt matches the answer key exactly.
 | `littab.py` | literals and pools |
 | `error_reporter.py`, `trace_writer.py` | errors and the trace |
 | `gui.py` | graphical interface (bonus) |
+| `monitor_log.py` | the line-by-line log (GUI panel and `--log`) |
 
 More detail per component in `docs/`.
