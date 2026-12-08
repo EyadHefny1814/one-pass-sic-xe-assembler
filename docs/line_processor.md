@@ -1,6 +1,6 @@
 # Line Processor
 
-Owner: Youssef (Person A)
+Owner: Person A
 File: line_processor.py
 
 ## What it does

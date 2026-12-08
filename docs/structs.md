@@ -1,6 +1,6 @@
 # Shared data structures
 
-Owner: Youssef (Person A)
+Owner: Person A
 Files: structs.py and interfaces.py
 
 These are the objects that move between our components.

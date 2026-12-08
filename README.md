@@ -11,10 +11,10 @@ with dummy zeros and correction T records, and the half-byte relocation mask.
 
 | Person | Owns |
 |---|---|
-| A, Youssef Wael Mehanna | Driver, Line Processor, Object Writer, shared structs |
-| B, Eyad Mohamed Hefny | Lexer, Parser, OPTAB, Rearranger (R1), Error Reporter, Encoder Checker |
-| C, Shehab Khaled | Encoder, Literal Table and literal pools |
-| D, Marwan Mahmoud | Symbol Table, Resolver, Trace Writer |
+| A | Driver, Line Processor, Object Writer, shared structs |
+| B | Lexer, Parser, OPTAB, Rearranger (R1), Error Reporter, Encoder Checker |
+| C | Encoder, Literal Table and literal pools |
+| D | Symbol Table, Resolver, Trace Writer |
 
 ## Requirements
 

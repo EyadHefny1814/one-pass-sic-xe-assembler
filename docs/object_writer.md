@@ -1,6 +1,6 @@
 # Object Writer
 
-Owner: Youssef (Person A)
+Owner: Person A
 File: object_writer.py
 
 ## What it does

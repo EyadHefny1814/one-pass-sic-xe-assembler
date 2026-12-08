@@ -1,6 +1,6 @@
 # Front end, Error Reporter and Encoder Checker
 
-Owner: Eyad (Person B)
+Owner: Person B
 Files: lexer.py, parser.py, optab.py, rearranger.py, error_reporter.py,
 encoder_checker.py, front_end.py, tests/test_part_b.py
 

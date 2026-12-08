@@ -1,6 +1,6 @@
 # Driver
 
-Owner: Youssef (Person A)
+Owner: Person A
 File: driver.py
 
 ## What it does
