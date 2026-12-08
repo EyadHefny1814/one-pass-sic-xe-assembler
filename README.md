@@ -93,4 +93,4 @@ The object file for TESTFW.txt matches the answer key exactly.
 | `gui.py` | graphical interface (bonus) |
 | `monitor_log.py` | the line-by-line log (GUI panel and `--log`) |
 
-More detail per component in `docs/`.
+More detail per component in `docs/`. The project report is `Project_Report.pdf`.
