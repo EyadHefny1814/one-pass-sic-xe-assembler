@@ -8,6 +8,7 @@
 #     TESTFW_student_trace.txt        (R7: R1 report, errors, state after every line)
 # Errors are printed on the console with their line number (R8).
 import sys
+from dataclasses import dataclass
 
 from driver import Driver
 from encoder import Encoder
@@ -19,7 +20,17 @@ from littab import LiteralTable
 from object_writer import ObjectWriter
 from resolver import Resolver
 from symtab import SymbolTable
+from structs import LineState, ParsedLine
 from trace_writer import TraceWriter
+
+
+@dataclass
+class AssemblyResult:
+    """Everything one run produced; the GUI shows this (decision D13)."""
+    lines: list[ParsedLine]            # rearranged, parsed source
+    states: list[LineState]            # the state after every line
+    errors: list[tuple[int, str]]      # (line_no, message), in order
+    object_program: list[str]          # H, T, E records as written to the obj file
 
 
 def object_file_line(record: str) -> str:
@@ -31,12 +42,12 @@ def object_file_line(record: str) -> str:
     return record.replace(" ", "")
 
 
-def assemble(source: str) -> list[tuple[int, str]]:
+def run(source: str, echo_errors: bool = True) -> AssemblyResult:
     # front end (B): Lexer -> Parser -> R1, writes the rearranged source
     lines = run_front_end(source, student_name(source, "rearranged"))
 
     # core (A, C, D)
-    errors = ErrorReporter()
+    errors = ErrorReporter(echo=echo_errors)
     writer = ObjectWriter()
     symtab = SymbolTable()
     encoder = Encoder(Checker())
@@ -46,12 +57,16 @@ def assemble(source: str) -> list[tuple[int, str]]:
     states = Driver(processor, writer, symtab, littab, errors).assemble(lines)
 
     # outputs
+    object_program = [object_file_line(r) for r in writer.snapshot()]
     with open(student_name(source, "obj"), "w", encoding="utf-8") as f:
-        for record in writer.snapshot():
-            f.write(object_file_line(record) + "\n")
+        f.write("\n".join(object_program) + "\n")
     TraceWriter().write(states, student_name(source, "trace"), lines=lines,
                         errors=errors.all(), print_console_errors=False)
-    return errors.all()
+    return AssemblyResult(lines, states, errors.all(), object_program)
+
+
+def assemble(source: str) -> list[tuple[int, str]]:
+    return run(source).errors
 
 
 def main() -> None:

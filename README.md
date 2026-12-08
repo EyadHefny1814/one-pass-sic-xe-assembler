@@ -36,6 +36,17 @@ It writes, next to the source file:
 
 Errors are also printed on the console with their line number.
 
+### Graphical interface (bonus)
+
+```
+python gui.py                 # opens TESTFW.txt
+python gui.py other.txt
+```
+
+Click any line to see the symbol table, the literal table and the object records
+as they were right after it. Tabs show the R1 report, the errors, the object
+program and the source. It writes the same three output files.
+
 ## Tests
 
 ```
@@ -62,5 +73,6 @@ The object file for TESTFW.txt matches the answer key exactly.
 | `symtab.py`, `resolver.py` | symbols and correction records |
 | `littab.py` | literals and pools |
 | `error_reporter.py`, `trace_writer.py` | errors and the trace |
+| `gui.py` | graphical interface (bonus) |
 
 More detail per component in `docs/`.
