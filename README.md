@@ -36,6 +36,12 @@ It writes, next to the source file:
 
 Errors are also printed on the console with their line number.
 
+To export the object program (H, T, E records) to a text file of your own:
+
+```
+python main.py TESTFW.txt my_object.txt
+```
+
 ### Graphical interface (bonus)
 
 ```
@@ -45,7 +51,8 @@ python gui.py other.txt
 
 Click any line to see the symbol table, the literal table and the object records
 as they were right after it. Tabs show the R1 report, the errors, the object
-program and the source. It writes the same three output files.
+program and the source. It writes the same three output files, and the
+"Export object file…" and "Export trace…" buttons save them anywhere you choose.
 
 ## Tests
 

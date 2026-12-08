@@ -1,6 +1,7 @@
 # main.py: runs the whole one-pass assembler
 #
 #     python main.py TESTFW.txt
+#     python main.py TESTFW.txt my_object.txt     (also export the object program to my_object.txt)
 #
 # Writes the three files of spec section 6, next to the source:
 #     TESTFW_student_rearranged.txt   (R1)
@@ -71,9 +72,14 @@ def assemble(source: str) -> list[tuple[int, str]]:
 
 def main() -> None:
     source = sys.argv[1] if len(sys.argv) > 1 else "TESTFW.txt"
-    found = assemble(source)
+    result = run(source)
+    found = result.errors
     for kind in ("rearranged", "obj", "trace"):
         print(f"wrote {student_name(source, kind)}")
+    if len(sys.argv) > 2:                                  # export the object program
+        with open(sys.argv[2], "w", encoding="utf-8") as f:
+            f.write("\n".join(result.object_program) + "\n")
+        print(f"exported object program to {sys.argv[2]}")
     print(f"{len(found)} error(s)" if found else "no errors")
 
 

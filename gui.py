@@ -78,6 +78,9 @@ class AssemblerGUI(tk.Tk):
         ttk.Button(bar, text="Open source…", command=self.choose_file).pack(side="left")
         ttk.Entry(bar, textvariable=self.source, width=70).pack(side="left", padx=8, fill="x", expand=True)
         ttk.Button(bar, text="Assemble", command=self.assemble).pack(side="left")
+        ttk.Separator(bar, orient="vertical").pack(side="left", fill="y", padx=8)
+        ttk.Button(bar, text="Export object file…", command=self.export_object).pack(side="left")
+        ttk.Button(bar, text="Export trace…", command=self.export_trace).pack(side="left", padx=(6, 0))
 
     def _build_tabs(self):
         self.tabs = ttk.Notebook(self)
@@ -183,6 +186,42 @@ class AssemblerGUI(tk.Tk):
             messagebox.showerror("Assembler stopped", f"{type(exc).__name__}: {exc}")
             return
         self._fill(path)
+
+    # ------------------------------------------------------------------ export
+    def object_program_text(self):
+        """The H, T and E records exactly as in the _student_obj.txt file."""
+        return "\n".join(self.result.object_program) + "\n"
+
+    def trace_text(self):
+        from front_end import student_name
+        return self._read(student_name(self.source.get().strip(), "trace"))
+
+    def save_text(self, path, text):
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+
+    def _export(self, kind, title, text_of):
+        if self.result is None:
+            messagebox.showwarning("Nothing to export", "Assemble a source file first.")
+            return
+        from front_end import student_name
+        suggested = os.path.basename(student_name(self.source.get().strip(), kind))
+        path = filedialog.asksaveasfilename(title=title, initialfile=suggested, defaultextension=".txt",
+                                            filetypes=[("Text files", "*.txt"), ("All files", "*.*")])
+        if not path:
+            return
+        try:
+            self.save_text(path, text_of())
+        except OSError as exc:
+            messagebox.showerror("Export failed", str(exc))
+            return
+        self.status.set(f"Exported to {path}")
+
+    def export_object(self):
+        self._export("obj", "Export object file (H, T, E records)", self.object_program_text)
+
+    def export_trace(self):
+        self._export("trace", "Export trace file", self.trace_text)
 
     def _fill(self, path):
         r = self.result
